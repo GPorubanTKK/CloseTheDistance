@@ -5,13 +5,10 @@ import SwiftUI
 
 
 struct NotificationView: View {
+    @Environment(AppTheme.self) private var theme: AppTheme
     
     // Sample data using the new model
     let notifs: [NotificationItem]
-    
-    let cardBackground = Color(red: 0.16, green: 0.22, blue: 0.27)
-    let coralAccent = Color(red: 0.93, green: 0.45, blue: 0.34)
-    let sageAccent = Color(red: 0.48, green: 0.65, blue: 0.64)
     
     var body: some View {
         ScrollView {
@@ -24,7 +21,7 @@ struct NotificationView: View {
                         HStack(spacing: 16) {
                             // Accent indicator bar
                             RoundedRectangle(cornerRadius: 4)
-                                .fill(coralAccent)
+                                .fill(theme.accentColor)
                                 .frame(width: 4, height: 40)
                             
                             // Title and Date
@@ -35,19 +32,19 @@ struct NotificationView: View {
                                 
                                 Text(item.timestamp, format: .dateTime.month().day().year())
                                     .font(.subheadline)
-                                    .foregroundColor(sageAccent)
+                                    .foregroundColor(theme.secondaryAccentColor)
                             }
                             
                             Spacer()
                             
                             // Optional calendar icon
                             Image(systemName: "bell.fill")
-                                .foregroundColor(coralAccent.opacity(0.8))
+                                .foregroundColor(theme.accentColor.opacity(0.8))
                         }
                         .padding()
                         .background(
                             RoundedRectangle(cornerRadius: 16)
-                                .fill(cardBackground)
+                                .fill(theme.cardBackground)
                         )
                     }
                 }
@@ -62,5 +59,5 @@ struct NotificationView: View {
         NotificationItem(title: "Go to the park"),
         NotificationItem(title: "Birdwatch together"),
         NotificationItem(title: "Coffee date downtown")
-    ])
+    ]).environment(AppTheme())
 }

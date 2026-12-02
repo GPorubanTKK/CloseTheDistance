@@ -2,11 +2,12 @@ import SwiftUI
 struct ThisOrThat : View {
     @StateObject var vm: ThisOrThatVM = ThisOrThatVM()
     @Environment(CtdViewmodel.self) var appVm: CtdViewmodel
+    @Environment(AppTheme.self) private var theme: AppTheme
     
     var body: some View {
         
         ZStack {
-            RoundedRectangle(cornerRadius: 20).foregroundStyle(cardBackground)
+            RoundedRectangle(cornerRadius: 20).foregroundStyle(theme.cardBackground)
             VStack {
                 Text("This Or That").bold().font(.system(.largeTitle))
                 Text("\(vm.answer.q)?")
@@ -34,10 +35,11 @@ struct ThisOrThat : View {
 struct ThisOrThatButton: View {
     var text: String
     var selected: Bool
+    @Environment(AppTheme.self) private var theme: AppTheme
     
     var body: some View {
         ZStack {
-            RoundedRectangle(cornerRadius: 20).foregroundStyle(selected ? coralAccent : .gray.opacity(0.3))
+            RoundedRectangle(cornerRadius: 20).foregroundStyle(selected ? theme.accentColor : .gray.opacity(0.3))
             Text(text).foregroundStyle(.white).padding([.leading, .trailing]).bold()
         }.padding()
     }
@@ -45,5 +47,5 @@ struct ThisOrThatButton: View {
 
 #Preview {
     @Previewable @State var vm = CtdViewmodel()
-    ThisOrThat().environment(vm)
+    ThisOrThat().environment(vm).environment(AppTheme())
 }

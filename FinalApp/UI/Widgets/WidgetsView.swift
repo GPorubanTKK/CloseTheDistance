@@ -1,13 +1,15 @@
 import SwiftUI
 
 struct WidgetsView: View {
+    @Environment(AppTheme.self) private var theme: AppTheme
+
     init() {
         InitNavTitle()
     }
     
     var body: some View {
         ZStack {
-            backgroundGradient.ignoresSafeArea()
+            theme.backgroundGradient.ignoresSafeArea()
             GeometryReader { gp in
                 ScrollView(showsIndicators: false) {
                     LazyVStack {
@@ -25,5 +27,5 @@ struct WidgetsView: View {
 
 #Preview {
     @Previewable @State var vm = CtdViewmodel()
-    WidgetsView().environment(vm)
+    WidgetsView().environment(vm).environment(AppTheme())
 }

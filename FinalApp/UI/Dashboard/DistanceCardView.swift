@@ -2,6 +2,7 @@ import SwiftUI
 
 struct DistanceCardView: View {
     @Environment(CtdViewmodel.self) var appVm: CtdViewmodel
+    @Environment(AppTheme.self) private var theme: AppTheme
     // Sample data matching the screenshot
     let distance: Int = 849
     // Sample data that will be replaced
@@ -33,7 +34,7 @@ struct DistanceCardView: View {
             }
         }
         .padding()
-        .background(cardBackground)
+        .background(theme.cardBackground)
         .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
         .padding(.horizontal)
         
@@ -41,7 +42,7 @@ struct DistanceCardView: View {
             // city and icons
             HStack {
                 HStack(spacing: 10) {
-                    AvatarBadge(initial: String((appVm.account?.name ?? "??").prefix(0)), color: coralAccent)
+                    AvatarBadge(initial: String((appVm.account?.name ?? "??").prefix(0)), color: theme.accentColor)
                     Text(appVm.account?.loc ?? "??")
                         .font(.system(size: 16, weight: .semibold))
                         .foregroundColor(.white)
@@ -53,7 +54,7 @@ struct DistanceCardView: View {
                     Text(appVm.partner?.loc ?? "??")
                         .font(.system(size: 16, weight: .semibold))
                         .foregroundColor(.white)
-                    AvatarBadge(initial: String((appVm.partner?.name ?? "??").prefix(0)), color: sageAccent)
+                    AvatarBadge(initial: String((appVm.partner?.name ?? "??").prefix(0)), color: theme.secondaryAccentColor)
                 }
             }
             
@@ -68,7 +69,7 @@ struct DistanceCardView: View {
                 
                 Image(systemName: "heart")
                     .font(.system(size: 20, weight: .semibold))
-                    .foregroundColor(coralAccent)
+                    .foregroundColor(theme.accentColor)
                     .padding(.horizontal, 8)
                 
                 DashedLine()
@@ -110,7 +111,7 @@ struct DistanceCardView: View {
             }
         }
         .padding(24)
-        .background(cardBackground)
+        .background(theme.cardBackground)
         .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
         .padding()
     }
@@ -142,5 +143,6 @@ struct DashedLine: Shape {
 }
 
 #Preview {
-    DistanceCardView()
+    @Previewable @State var vm = CtdViewmodel()
+    DistanceCardView().environment(vm).environment(AppTheme())
 }

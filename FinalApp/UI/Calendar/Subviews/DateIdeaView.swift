@@ -4,6 +4,7 @@ struct DateIdea: View {
     var title: String
     var desc: String
     var type: DateType
+    @Environment(AppTheme.self) private var theme: AppTheme
 
     var body: some View {
         let color: Color =
@@ -31,7 +32,7 @@ struct DateIdea: View {
             }.padding()
             Spacer()
         }.fixedSize(horizontal: false, vertical: true).padding([.trailing]).background {
-            RoundedRectangle(cornerRadius: 10).foregroundStyle(cardBackground)
+            RoundedRectangle(cornerRadius: 10).foregroundStyle(theme.cardBackground)
         }.clipShape(RoundedRectangle(cornerRadius: 10))
     }
 }
@@ -43,5 +44,5 @@ enum DateType: String {
 }
 
 #Preview {
-    DateIdea(title: "Cook A Meal", desc: "cooking", type: .Food)
+    DateIdea(title: "Cook A Meal", desc: "cooking", type: .Food).environment(AppTheme())
 }

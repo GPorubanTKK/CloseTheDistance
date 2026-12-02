@@ -5,6 +5,7 @@ struct AccountView: View {
     @State private var notificationsEnabled = true
     @State private var darkModeEnabled = false
     @Environment(CtdViewmodel.self) var appVm: CtdViewmodel
+    @Environment(AppTheme.self) private var theme: AppTheme
     
     init() {
         InitNavTitle()
@@ -14,7 +15,7 @@ struct AccountView: View {
         NavigationStack {
             ZStack {
                 // 1. Full-screen gradient behind the list
-                backgroundGradient
+                theme.backgroundGradient
                     .ignoresSafeArea()
                 
                 List {
@@ -24,7 +25,7 @@ struct AccountView: View {
                                 .resizable()
                                 .scaledToFit()
                                 .frame(width: 60, height: 60)
-                                .foregroundStyle(coralAccent)
+                                .foregroundStyle(theme.accentColor)
                             
                             VStack(alignment: .leading, spacing: 4) {
                                 Text(appVm.account?.name ?? "Name")
@@ -34,11 +35,11 @@ struct AccountView: View {
                                 Text(appVm.account?.email ?? "e@mail.com")
                                     .font(.subheadline)
                                     .foregroundStyle(.secondary)
-                                    .foregroundStyle(coralAccent)
+                                    .foregroundStyle(theme.accentColor)
                             }
                         }
                         .padding(.vertical, 6)
-                    }.listRowBackground(cardBackground)
+                    }.listRowBackground(theme.cardBackground)
                     
                     // Account sections
                     Section("Account") {
@@ -48,7 +49,7 @@ struct AccountView: View {
                                     .foregroundStyle(.white)
                             } icon: {
                                 Image(systemName: "pencil")
-                                    .foregroundStyle(coralAccent)
+                                    .foregroundStyle(theme.accentColor)
                             }
                         }
 
@@ -58,7 +59,7 @@ struct AccountView: View {
                                     .foregroundStyle(.white)
                             } icon: {
                                 Image(systemName: "lock")
-                                    .foregroundStyle(coralAccent)
+                                    .foregroundStyle(theme.accentColor)
                             }
                         }
 
@@ -68,7 +69,7 @@ struct AccountView: View {
                                     .foregroundStyle(.white)
                             } icon: {
                                 Image(systemName: "creditcard")
-                                    .foregroundStyle(coralAccent)
+                                    .foregroundStyle(theme.accentColor)
                             }
                         }
 
@@ -78,10 +79,10 @@ struct AccountView: View {
                                     .foregroundStyle(.white)
                             } icon: {
                                 Image(systemName: "map")
-                                    .foregroundStyle(coralAccent)
+                                    .foregroundStyle(theme.accentColor)
                             }
                         }
-                    }.listRowBackground(cardBackground)
+                    }.listRowBackground(theme.cardBackground)
                     
                     // Preferences Section
                     Section("Preferences") {
@@ -91,21 +92,21 @@ struct AccountView: View {
                                     .foregroundStyle(Color.white)
                             } icon: {
                                 Image(systemName: "bell")
-                                    .foregroundStyle(coralAccent)
+                                    .foregroundStyle(theme.accentColor)
                             }
                         }
-                        .tint(coralAccent)
+                        .tint(theme.accentColor)
                         
-                        NavigationLink(destination: Text("To Be Implemented")) {
+                        NavigationLink(destination: ThemeSettingsView()) {
                             Label {
                                 Text("Color Scheme")
                                     .foregroundStyle(Color.white)
                             } icon: {
                                 Image(systemName: "circle.lefthalf.filled")
-                                    .foregroundStyle(coralAccent)
+                                    .foregroundStyle(theme.accentColor)
                             }
                         }
-                    }.listRowBackground(cardBackground)
+                    }.listRowBackground(theme.cardBackground)
                     
                     //Sign out button
                     Section {
@@ -119,11 +120,11 @@ struct AccountView: View {
                                 Spacer()
                             }
                         }
-                    }.listRowBackground(cardBackground)
-                }.listRowBackground(cardBackground)
+                    }.listRowBackground(theme.cardBackground)
+                }.listRowBackground(theme.cardBackground)
        
                 .scrollContentBackground(.hidden)
-            }.listRowBackground(cardBackground)
+            }.listRowBackground(theme.cardBackground)
             .navigationTitle("Account")
             .foregroundStyle(Color.white)
         }
@@ -132,5 +133,5 @@ struct AccountView: View {
 
 #Preview {
     @Previewable @State var vm = CtdViewmodel()
-    AccountView().environment(vm)
+    AccountView().environment(vm).environment(AppTheme())
 }

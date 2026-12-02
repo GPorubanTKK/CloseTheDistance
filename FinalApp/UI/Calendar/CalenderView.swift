@@ -3,6 +3,7 @@ import SwiftUI
 struct CalenderView: View {
     @StateObject var vm: CalendarVM = CalendarVM()
     @Environment(CtdViewmodel.self) var appVm: CtdViewmodel
+    @Environment(AppTheme.self) private var theme: AppTheme
     @State var selectedDate: Date = .now
     
     
@@ -14,7 +15,7 @@ struct CalenderView: View {
     
     var body: some View {
         ZStack {
-            backgroundGradient.ignoresSafeArea()
+            theme.backgroundGradient.ignoresSafeArea()
             GeometryReader { gp in
                 VStack {
                     Text("My Calendar")
@@ -22,7 +23,7 @@ struct CalenderView: View {
                         RoundedRectangle(cornerRadius: 20)
                             .frame(height: gp.size.height / 2.5)
                             .padding()
-                            .foregroundStyle(cardBackground)
+                            .foregroundStyle(theme.cardBackground)
                             .shadow(radius: 2)
                         VStack {
                             HStack {
@@ -119,5 +120,5 @@ struct CalenderView: View {
 
 #Preview {
     @Previewable @State var appvm = CtdViewmodel()
-    CalenderView().environment(appvm)
+    CalenderView().environment(appvm).environment(AppTheme())
 }

@@ -2,10 +2,11 @@ import SwiftUI
 
 struct DashboardView: View {
     @Environment(CtdViewmodel.self) var appVm: CtdViewmodel
+    @Environment(AppTheme.self) private var theme: AppTheme
     
     var body: some View {
         ZStack {
-            backgroundGradient
+            theme.backgroundGradient
                 .ignoresSafeArea()
             
             VStack(spacing: 10) {
@@ -85,5 +86,5 @@ struct AvatarBadge: View {
 
 #Preview {
     @Previewable @State var vm = CtdViewmodel()
-    DashboardView().environment(vm)
+    DashboardView().environment(vm).environment(AppTheme())
 }

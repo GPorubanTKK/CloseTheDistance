@@ -3,6 +3,7 @@ import SwiftUI
 
 struct MainContent: View {
     @State var selection = 0
+    @Environment(AppTheme.self) private var theme: AppTheme
     
     var body: some View {
         TabView(selection: $selection) {
@@ -19,9 +20,11 @@ struct MainContent: View {
                 Label("Account", systemImage: "person.crop.circle")
             }
         }
+        .tint(theme.accentColor)
     }
 }
 
 #Preview {
-    MainContent()
+    @Previewable @State var vm = CtdViewmodel()
+    MainContent().environment(vm).environment(AppTheme())
 }

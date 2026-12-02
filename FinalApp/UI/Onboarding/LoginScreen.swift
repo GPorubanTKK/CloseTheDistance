@@ -4,10 +4,11 @@ struct LoginScreen: View {
     @State private var email = ""
     @State private var password = ""
     @Environment(CtdViewmodel.self) var appVm: CtdViewmodel
+    @Environment(AppTheme.self) private var theme: AppTheme
     
     var body: some View {
         ZStack {
-            backgroundGradient.ignoresSafeArea()
+            theme.backgroundGradient.ignoresSafeArea()
             VStack(spacing: 18) {
                 Spacer()
                     // Header
@@ -22,7 +23,7 @@ struct LoginScreen: View {
                     //Email field
                     TextField("", text: $email, prompt: Text("Email address").foregroundStyle(.gray))
                         .padding(14)
-                        .background(cardBackground)
+                        .background(theme.cardBackground)
                         .foregroundStyle(.white)
                         .cornerRadius(10)
                         .overlay(
@@ -35,7 +36,7 @@ struct LoginScreen: View {
                     //Password textfield
                     SecureField("", text: $password, prompt: Text("Password").foregroundStyle(.gray))
                         .padding(14)
-                        .background(cardBackground)
+                        .background(theme.cardBackground)
                         .foregroundStyle(.white)
                         .cornerRadius(10)
                         .overlay(
@@ -54,7 +55,7 @@ struct LoginScreen: View {
                             .foregroundStyle(.white)
                             .frame(maxWidth: .infinity)
                             .padding(14)
-                            .background(Color.blue)
+                            .background(theme.accentColor)
                             .cornerRadius(10)
                         }.padding(.top, 8)
                         Spacer()
@@ -65,5 +66,5 @@ struct LoginScreen: View {
 
 #Preview {
     @Previewable @State var vm = CtdViewmodel()
-    LoginScreen().environment(vm)
+    LoginScreen().environment(vm).environment(AppTheme())
 }
