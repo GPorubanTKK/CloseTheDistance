@@ -34,8 +34,7 @@ struct AccountView: View {
                                     .foregroundStyle(Color.white)
                                 Text(appVm.account?.email ?? "e@mail.com")
                                     .font(.subheadline)
-                                    .foregroundStyle(.secondary)
-                                    .foregroundStyle(theme.accentColor)
+                                    .foregroundStyle(Color.white)
                             }
                         }
                         .padding(.vertical, 6)

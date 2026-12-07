@@ -18,7 +18,7 @@ struct MainContent: View {
             }.tag(2)
             AccountView().tabItem {
                 Label("Account", systemImage: "person.crop.circle")
-            }
+            }.tag(3)
         }
         .tint(theme.accentColor)
     }
