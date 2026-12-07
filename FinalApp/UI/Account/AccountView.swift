@@ -14,7 +14,6 @@ struct AccountView: View {
     var body: some View {
         NavigationStack {
             ZStack {
-                // 1. Full-screen gradient behind the list
                 theme.backgroundGradient
                     .ignoresSafeArea()
                 
@@ -39,6 +38,11 @@ struct AccountView: View {
                         }
                         .padding(.vertical, 6)
                     }.listRowBackground(theme.cardBackground)
+
+                    Section("Partner Code") {
+                        CodeDisplay()
+                    }
+                    .listRowBackground(theme.cardBackground)
                     
                     // Account sections
                     Section("Account") {

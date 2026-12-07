@@ -75,6 +75,7 @@ class Database {
         let jane = Account(
             id: janeID,
             name: "Jane Bennet",
+            code: "123233",
             partner: bingleyID,
             plan: .Free,
             timezone: TimeZone(identifier: "Europe/London")!,
@@ -84,6 +85,7 @@ class Database {
         let bingley = Account(
             id: bingleyID,
             name: "Mr. Bingley",
+            code: "167293",
             partner: janeID,
             plan: .Free,
             timezone: TimeZone(identifier: "Europe/London")!,
