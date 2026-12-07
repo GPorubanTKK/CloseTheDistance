@@ -8,7 +8,7 @@ struct Entrypoint: View {
         if(vm.account != nil) {
             MainContent().environment(vm).environment(theme).tint(theme.accentColor)
         } else {
-            LoginScreen().environment(vm).environment(theme).tint(theme.accentColor)
+            LoginEntry().environment(vm).environment(theme).tint(theme.accentColor)
         }
     }
 }
