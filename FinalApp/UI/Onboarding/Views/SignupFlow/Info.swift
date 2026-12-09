@@ -4,6 +4,7 @@ struct AccountInfo: View {
     @Environment(AppTheme.self) var theme: AppTheme
     @ObservedObject var vm: SignupViewmodel
     @ObservedObject var login: LoginViewmodel
+    @State private var validationMessage: String?
     
     var body: some View {
         //get dob, partner code, anniversary date
@@ -19,7 +20,7 @@ struct AccountInfo: View {
                         .font(.subheadline)
                         .foregroundStyle(.gray)
                 }.padding(.bottom, 16)
-                DatePicker("Date of Birth", selection: $vm.dob, displayedComponents: [.date])
+                DatePicker("Date of Birth", selection: $vm.dob, in: ...vm.latestEligibleDateOfBirth, displayedComponents: [.date])
                 .padding(14)
                 .background(theme.cardBackground)
                 .foregroundStyle(.white)
@@ -28,9 +29,7 @@ struct AccountInfo: View {
                     RoundedRectangle(cornerRadius: 10)
                         .stroke(Color.gray.opacity(0.4), lineWidth: 1)
                     )
-                .textInputAutocapitalization(.never)
-                .autocorrectionDisabled()
-                DatePicker("Anniversary", selection: $vm.anniversary, displayedComponents: [.date])
+                DatePicker("Anniversary", selection: $vm.anniversary, in: ...Calendar.current.startOfDay(for: .now), displayedComponents: [.date])
                 .padding(14)
                 .background(theme.cardBackground)
                 .foregroundStyle(.white)
@@ -39,8 +38,6 @@ struct AccountInfo: View {
                     RoundedRectangle(cornerRadius: 10)
                         .stroke(Color.gray.opacity(0.4), lineWidth: 1)
                     )
-                .textInputAutocapitalization(.never)
-                .autocorrectionDisabled()
                 TextField("", text: $vm.partnerCode, prompt: Text("Partner Code").foregroundStyle(.gray))
                         .padding(14)
                         .background(theme.cardBackground)
@@ -53,14 +50,21 @@ struct AccountInfo: View {
                         .keyboardType(.namePhonePad)
                         .textInputAutocapitalization(.never)
                         .autocorrectionDisabled()
+                if let validationMessage {
+                    Text(validationMessage)
+                        .font(.footnote)
+                        .foregroundStyle(.red)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                }
                 Button {
                     Task {
                         let err = await vm.createAccount()
                         if(err == .Success) {
-                            login.username = vm.email
+                            validationMessage = nil
+                            login.username = vm.email.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
                             login.password = vm.pass
                         } else {
-                            //todo: error display
+                            validationMessage = err.rawValue
                         }
                     }
                 } label: {
