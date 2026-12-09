@@ -51,8 +51,9 @@ class Database: CTDApi {
     }
     
     func accountExists(email: String) async -> Response<Bool> {
+        let normalizedEmail = email.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
         let exists = accounts.contains { (password: String, acc: Account) in
-            return acc.email == email
+            return acc.email.trimmingCharacters(in: .whitespacesAndNewlines).lowercased() == normalizedEmail
         }
         return .Ok(data: exists)
     }
