@@ -9,7 +9,7 @@ struct Account: JSON {
     let location: LocationInfo
 }
 
-struct AccountCreator: JSON {
+nonisolated struct AccountCreator: JSON {
     let email: String
     let name: String
     let password: String

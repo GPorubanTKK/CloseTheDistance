@@ -140,9 +140,9 @@ class Database: CTDApi {
         return .Error(err: .ServerException)
     }
     
-    func unplanDate(date: UUID) async -> Response<Bool> {
+    func unplanDate(date: UUID) async -> Response<Void> {
         dates.removeAll { d in d.date.id == date }
-        return .Ok(data: true)
+        return .Ok(data: ())
     }
     
     func planDate(idea: DateIdea, date: Date, account: UUID) async -> Response<PlannedDate> {
@@ -151,7 +151,7 @@ class Database: CTDApi {
         return .Ok(data: d)
     }
     
-    func retrieveDateIdeas(self: UUID) async -> Response<[DateIdea]> {
+    func retrieveDateIdeas() async -> Response<[DateIdea]> {
         return .Ok(data: dateIdeas)
     }
     

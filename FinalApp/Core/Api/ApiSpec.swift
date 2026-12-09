@@ -13,13 +13,13 @@ protocol CTDApi {
     
     @concurrent func loadDatesFor(month: Date, account: UUID) async -> Response<[PlannedDate]>
     @concurrent func planDate(idea: DateIdea, date: Date, account: UUID) async -> Response<PlannedDate>
-    @concurrent func unplanDate(date: UUID) async -> Response<Bool>
-    @concurrent func retrieveDateIdeas(self: UUID) async -> Response<[DateIdea]>
+    @concurrent func unplanDate(date: UUID) async -> Response<Void>
+    @concurrent func retrieveDateIdeas() async -> Response<[DateIdea]>
     
     @concurrent func syncNotifications(user: UUID) async -> Response<[NotificationData]>
 }
 
-enum Response<T> {
+nonisolated enum Response<T> {
     case Ok(data: T)
     case Error(err: ApiError)
     
@@ -29,6 +29,13 @@ enum Response<T> {
         } else {
             return nil
         }
+    }
+    
+    func success() -> Response<Void> {
+        if case .Error(let err) = self {
+            return .Error(err: err)
+        }
+        return .Ok(data: ())
     }
 }
 
