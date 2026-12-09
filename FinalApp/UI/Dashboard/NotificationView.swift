@@ -1,13 +1,11 @@
 
 import SwiftUI
 
-// 1. Create a model to hold both the title and date
 
 
 struct NotificationView: View {
     @Environment(AppTheme.self) private var theme: AppTheme
     
-    // Sample data using the new model
     let notifs: [NotificationData]
     
     var body: some View {
@@ -17,19 +15,18 @@ struct NotificationView: View {
                     Text("None for now").foregroundStyle(.white).italic()
                 } else {
                     ForEach(notifs, id: \.id) { item in
-                        // Individual Notification Card
+                        //style for each notification card
                         HStack(spacing: 16) {
-                            // Accent indicator bar
                             RoundedRectangle(cornerRadius: 4)
                                 .fill(theme.accentColor)
                                 .frame(width: 4, height: 40)
                             
-                            // Title and Date
+                            //does the title of the notif
                             VStack(alignment: .leading, spacing: 4) {
                                 Text(item.title)
                                     .font(.headline)
                                     .foregroundColor(.white)
-                                
+                                //does the daye of the notif
                                 Text(item.timestamp, format: .dateTime.month().day().year())
                                     .font(.subheadline)
                                     .foregroundColor(theme.secondaryAccentColor)
@@ -37,7 +34,7 @@ struct NotificationView: View {
                             
                             Spacer()
                             
-                            // Optional calendar icon
+                            //an icon for style
                             Image(systemName: "bell.fill")
                                 .foregroundColor(theme.accentColor.opacity(0.8))
                         }
