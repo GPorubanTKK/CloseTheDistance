@@ -8,7 +8,7 @@ struct CodeDisplay: View {
     @State private var copied = false
 
     var body: some View {
-        if let code = appVm.account?.code {
+        if let code = appVm.account?.partnerInfo.code {
             HStack(spacing: 12) {
                 Text(code)
                     .font(.system(.body, design: .monospaced))

@@ -10,21 +10,17 @@ struct ThisOrThat : View {
             RoundedRectangle(cornerRadius: 20).foregroundStyle(theme.cardBackground)
             VStack {
                 Text("This Or That").bold().font(.system(.largeTitle))
-                Text("\(vm.answer.q)?")
+                Text("\(vm.answer.question)?")
                 HStack {
                     Button {
                         vm.pickLeft()
-                        appVm.notify("You answered the This or That")
-                        appVm.shareNotification("\(appVm.account?.name ?? "??") answered the This or That")
                     } label: {
-                        ThisOrThatButton(text: vm.answer.l, selected: vm.choice < 1)
+                        ThisOrThatButton(text: vm.answer.answers[0], selected: vm.choice < 1)
                     }.disabled(vm.choice != -1)
                     Button {
                         vm.pickRight()
-                        appVm.notify("You answered the This or That")
-                        appVm.shareNotification("\(appVm.account?.name ?? "??") answered the This or That")
                     } label: {
-                        ThisOrThatButton(text: vm.answer.r, selected: vm.choice != 0)
+                        ThisOrThatButton(text: vm.answer.answers[1], selected: vm.choice != 0)
                     }.disabled(vm.choice != -1)
                 }
             }.padding()

@@ -9,7 +9,7 @@ struct LoginEntry: View {
         } else if vm.username != nil {
             LoginScreen(vm: vm)
         } else {
-            Signup()
+            Signup(loginVm: vm)
         }
     }
 }

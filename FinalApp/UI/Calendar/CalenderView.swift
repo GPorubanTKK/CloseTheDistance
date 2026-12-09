@@ -54,7 +54,7 @@ struct CalenderView: View {
                                     ForEach(0 ..< 7) { _ in
                                         if(daysOfMonth.contains(dowCounter)) {
                                             let date = Calendar.current.date(byAdding: .day, value: dowCounter-1, to: vm.month)!
-                                            CalendarDay(day: dowCounter, dayType: vm.plannedDates[date] != nil ? .Date : .Free)
+                                            CalendarDay(day: dowCounter, dayType: vm.plannedDates.first {pd in pd.day == date} != nil ? .Date : nil)
                                                 .frame(width: gp.size.width / 9, height: gp.size.height / 3 / 7.5)
                                                 .onTapGesture {
                                                     selectedDate = date
@@ -69,7 +69,7 @@ struct CalenderView: View {
                         }.padding([.top])
                     }
                     HStack {
-                        if(vm.plannedDates[selectedDate] == nil) {
+                        if(vm.plannedDates.first {pd in pd.day == selectedDate} == nil) {
                             Text("Date Ideas For")
                             Text(selectedDate, format: .dateTime.month().year().day())
                         } else {
@@ -90,15 +90,16 @@ struct CalenderView: View {
 //                            }.fixedSize()
 //                        }
                     }.padding()
-                    if(vm.plannedDates[selectedDate] == nil) {
+                    let i = vm.plannedDates.first {pd in pd.day == selectedDate}
+                    if(i == nil) {
                         ScrollView {
                             LazyVStack(alignment: .leading) {
-                                ForEach(appVm.generatedIdeas.shuffled().prefix(3), id: \.title) { idea in
+                                ForEach(appVm.generatedIdeas, id: \.self) { idk in
                                     HStack {
-                                        DateIdea(title: idea.title, desc: idea.desc, type: idea.type)
+                                        DateIdeaView(idea: idk)
                                         Spacer()
                                         Button {
-                                            vm.planDate(selectedDate, idea)
+                                            vm.planDate(selectedDate, idk, appVm.account!)
                                         } label: {
                                             Text("Plan").padding([.leading])
                                         }
@@ -107,8 +108,7 @@ struct CalenderView: View {
                             }.padding()
                         }
                     } else {
-                        let idea = vm.plannedDates[selectedDate]!
-                        DateIdea(title: idea.title, desc: idea.desc, type: idea.type)
+                        DateIdeaView(idea: i!.info)
                     }
                 }
             }

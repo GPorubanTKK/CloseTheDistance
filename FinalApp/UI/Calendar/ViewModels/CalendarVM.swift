@@ -2,18 +2,23 @@ public import Combine
 import Foundation
 
 class CalendarVM: ObservableObject {
+    let db = Database.shared
     @Published var month: Date = .now
-    @Published var dates: [Idea] = [
-        Idea(title: "Cook a meal", desc: "Cook lunch together", type: .Food)
+    @Published var dates: [DateIdea] = [
+        DateIdea(title: "Cook a meal", desc: "Cook lunch together", type: .Food)
     ]
-    @Published var plannedDates: [Date: Idea] = [:]
+    @Published var plannedDates: [PlannedDate] = []
     
     init() {
-        month = firstOfCurrentMonth()
+        month = firstOfMonth()
     }
     
-    func planDate(_ date: Date, _ idea: Idea) {
-        plannedDates[date] = idea
+    func planDate(_ date: Date, _ idea: DateIdea, _ user: Account) {
+        Task {
+            if let planned = await db.planDate(idea: idea, date: date, account: user.id).get() {
+                plannedDates.append(planned)
+            }
+        }
     }
     
     func nextMonth() {
@@ -23,19 +28,4 @@ class CalendarVM: ObservableObject {
     func prevMonth() {
         month = Calendar.current.date(byAdding: .month, value: -1, to: month)!
     }
-    
-    private func firstOfCurrentMonth() -> Date {
-        Calendar.current.date(bySetting: .day, value: 1, of: .now)!
-    }
-}
-
-struct Day: Hashable {
-    var day: Int
-    var status: DayType
-}
-
-struct Idea: Hashable {
-    var title: String
-    var desc: String
-    var type: DateType
 }

@@ -12,7 +12,7 @@ struct DistanceCardView: View {
     
     func getLondonTimeString() -> String {
         let formatter = DateFormatter()
-        formatter.timeZone = appVm.account?.timezone ?? TimeZone(secondsFromGMT: 0)
+        formatter.timeZone = appVm.account?.location.zone ?? TimeZone(secondsFromGMT: 0)
         formatter.dateFormat = "h:mm a" //I will add funtionality for a 24 hour clock too
         return formatter.string(from: Date())
     }
@@ -43,7 +43,7 @@ struct DistanceCardView: View {
             HStack {
                 HStack(spacing: 10) {
                     AvatarBadge(initial: String((appVm.account?.name ?? "??").prefix(0)), color: theme.accentColor)
-                    Text(appVm.account?.loc ?? "??")
+                    Text(appVm.account?.location.name ?? "??")
                         .font(.system(size: 16, weight: .semibold))
                         .foregroundColor(.white)
                 }
@@ -51,7 +51,7 @@ struct DistanceCardView: View {
                 Spacer()
                 
                 HStack(spacing: 10) {
-                    Text(appVm.partner?.loc ?? "??")
+                    Text(appVm.partner?.location.name ?? "??")
                         .font(.system(size: 16, weight: .semibold))
                         .foregroundColor(.white)
                     AvatarBadge(initial: String((appVm.partner?.name ?? "??").prefix(0)), color: theme.secondaryAccentColor)

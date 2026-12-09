@@ -3,8 +3,6 @@ import SwiftUI
 struct AccountCredentials: View {
     @ObservedObject var vm: SignupViewmodel
     @Environment(AppTheme.self) var theme: AppTheme
-    
-    @State var confirmPass = ""
     @Binding var nav: [SignupState]
     
     var body: some View {
@@ -44,7 +42,7 @@ struct AccountCredentials: View {
                             RoundedRectangle(cornerRadius: 10)
                                 .stroke(Color.gray.opacity(0.4), lineWidth: 1)
                         )
-                SecureField("", text: $confirmPass, prompt: Text("Confirm Password").foregroundStyle(.gray))
+                SecureField("", text: $vm.confirmPass, prompt: Text("Confirm Password").foregroundStyle(.gray))
                         .padding(14)
                         .background(theme.cardBackground)
                         .foregroundStyle(.white)
@@ -56,8 +54,13 @@ struct AccountCredentials: View {
                 
                     //Sign in button
                     Button {
-                        if(vm.pass == confirmPass) {
-                            nav = [.Info]
+                        Task {
+                            let err = await vm.validateCredentials()
+                            if(err == .Success) {
+                                nav = [.Info]
+                            } else {
+                                
+                            }
                         }
                     } label: {
                         Text("Continue")

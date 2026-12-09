@@ -2,6 +2,7 @@ import SwiftUI
 
 struct Signup: View {
     @StateObject var vm = SignupViewmodel()
+    @ObservedObject var loginVm: LoginViewmodel
     @State var position: [SignupState] = []
     
     var body: some View {
@@ -12,7 +13,7 @@ struct Signup: View {
                     case .Credentials:
                         AccountCredentials(vm: vm, nav: $position)
                     case .Info:
-                        AccountInfo()
+                        AccountInfo(vm: vm, login: loginVm)
                     }
                 }
         }

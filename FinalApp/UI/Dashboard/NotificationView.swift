@@ -8,7 +8,7 @@ struct NotificationView: View {
     @Environment(AppTheme.self) private var theme: AppTheme
     
     // Sample data using the new model
-    let notifs: [NotificationItem]
+    let notifs: [NotificationData]
     
     var body: some View {
         ScrollView {
@@ -16,7 +16,7 @@ struct NotificationView: View {
                 if(notifs.isEmpty) {
                     Text("None for now").foregroundStyle(.white).italic()
                 } else {
-                    ForEach(notifs) { item in
+                    ForEach(notifs, id: \.id) { item in
                         // Individual Notification Card
                         HStack(spacing: 16) {
                             // Accent indicator bar
@@ -56,8 +56,8 @@ struct NotificationView: View {
 
 #Preview {
     NotificationView(notifs: [
-        NotificationItem(title: "Go to the park"),
-        NotificationItem(title: "Birdwatch together"),
-        NotificationItem(title: "Coffee date downtown")
+        NotificationData(title: "Go to the park", msg: ""),
+        NotificationData(title: "Birdwatch together", msg: ""),
+        NotificationData(title: "Coffee date downtown", msg: "")
     ]).environment(AppTheme())
 }
