@@ -43,6 +43,10 @@ class NetworkManager: CTDApi {
         return await get(endpoint: "widgets/daily")
     }
     
+    func loadDailyResponseQuestion() async -> Response<QuestionSet> {
+        return await get(endpoint: "widgets/daily")
+    }
+    
     func answerDailyQuestion(answerIndex: Int) async -> Response<Void> {
         let res: Response<String> = await post(endpoint: "widgets/daily", body: ["answer": answerIndex])
         return res.success()

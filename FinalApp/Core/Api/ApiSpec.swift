@@ -9,6 +9,7 @@ protocol CTDApi {
     @concurrent func joinPartner(self: UUID, partner: UUID) async -> Response<Partner>
     
     @concurrent func loadDailyQuestion() async -> Response<QuestionSet>
+    @concurrent func loadDailyResponseQuestion() async -> Response<QuestionSet>
     @concurrent func answerDailyQuestion(answerIndex: Int) async -> Response<Void>
     
     @concurrent func loadDatesFor(month: Date, account: UUID) async -> Response<[PlannedDate]>

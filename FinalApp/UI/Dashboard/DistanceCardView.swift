@@ -5,11 +5,13 @@ struct DistanceCardView: View {
     @Environment(AppTheme.self) private var theme: AppTheme
     // Sample data matching the screenshot
     let distance: Int = 849
-    // Sample data that will be replaced
-    let distanceApart = "3,459 miles"
-    let nextVisitDate = "Dec 18, 2026"
-    let daysUntilVisit = "29 days"
-    
+    @State private var isPulsing = false
+    @State private var dashPhase: CGFloat = 0
+
+    private var distanceProgress: CGFloat {
+        min(max(CGFloat(distance) / 50, 0), 1)
+    }
+
     func getLondonTimeString() -> String {
         let formatter = DateFormatter()
         formatter.timeZone = appVm.account?.location.zone ?? TimeZone(secondsFromGMT: 0)
@@ -58,28 +60,62 @@ struct DistanceCardView: View {
                 }
             }
             
-            // Middle Row: Dashed Line with Endpoints and Heart
-            HStack(spacing: 0) {
-                EndpointCircle()
-                
-                DashedLine()
-                    .stroke(style: StrokeStyle(lineWidth: 2, dash: [5, 5]))
-                    .foregroundColor(.white.opacity(0.6))
-                    .frame(height: 2)
-                
-                Image(systemName: "heart")
-                    .font(.system(size: 20, weight: .semibold))
-                    .foregroundColor(theme.accentColor)
-                    .padding(.horizontal, 8)
-                
-                DashedLine()
-                    .stroke(style: StrokeStyle(lineWidth: 2, dash: [5, 5]))
-                    .foregroundColor(.white.opacity(0.6))
-                    .frame(height: 2)
-                
-                EndpointCircle()
+            // The endpoints close toward the heart as the distance falls to zero.
+            GeometryReader { geometry in
+                let centerX = geometry.size.width / 2
+                let centerY = geometry.size.height / 2
+                let heartDiameter: CGFloat = 28
+                let endpointDiameter: CGFloat = 14
+                let maxHalfSpan = (geometry.size.width - heartDiameter) / 2
+                let minHalfSpan = (heartDiameter + endpointDiameter) / 2
+                let halfSpan = minHalfSpan + (maxHalfSpan - minHalfSpan) * distanceProgress
+                let lineLength = max(0, halfSpan - minHalfSpan)
+
+                ZStack {
+                    DashedLine()
+                        .stroke(style: StrokeStyle(lineWidth: 2, dash: [5, 5], dashPhase: dashPhase))
+                        .foregroundStyle(.white.opacity(0.7))
+                        .frame(width: lineLength, height: 2)
+                        .position(x: centerX - heartDiameter / 2 - lineLength / 2, y: centerY)
+                        .opacity(distanceProgress)
+
+                    DashedLine()
+                        .stroke(style: StrokeStyle(lineWidth: 2, dash: [5, 5], dashPhase: dashPhase))
+                        .foregroundStyle(.white.opacity(0.7))
+                        .frame(width: lineLength, height: 2)
+                        .scaleEffect(x: -1)
+                        .position(x: centerX + heartDiameter / 2 + lineLength / 2, y: centerY)
+                        .opacity(distanceProgress)
+
+                    EndpointCircle()
+                        .frame(width: endpointDiameter, height: endpointDiameter)
+                        .position(x: centerX - halfSpan, y: centerY)
+                        .opacity(distanceProgress)
+
+                    EndpointCircle()
+                        .frame(width: endpointDiameter, height: endpointDiameter)
+                        .position(x: centerX + halfSpan, y: centerY)
+                        .opacity(distanceProgress)
+
+                    Image(systemName: "heart.fill")
+                        .font(.system(size: 24, weight: .semibold))
+                        .foregroundStyle(theme.accentColor)
+                        .frame(width: heartDiameter, height: heartDiameter)
+                        .scaleEffect((distanceProgress == 0 ? 1.35 : 1) + (isPulsing ? 0.06 : 0))
+                        .position(x: centerX, y: centerY)
+                }
             }
+            .frame(height: 40)
             .padding(.horizontal, 10)
+            .animation(.easeInOut(duration: 0.8), value: distanceProgress)
+            .onAppear {
+                withAnimation(.easeInOut(duration: 1.5).repeatForever(autoreverses: true)) {
+                    isPulsing = true
+                }
+                withAnimation(.linear(duration: 0.8).repeatForever(autoreverses: false)) {
+                    dashPhase = -10
+                }
+            }
             
             // Bottom Section: Distance Readout and Privacy Note
             VStack(spacing: 6) {
@@ -96,28 +132,16 @@ struct DistanceCardView: View {
                 Divider()
                     .background(.white.opacity(0.9))
                 
-                //Distance & Next Visit
-                HStack(alignment: .top) {
-                
-                    VStack(alignment: .trailing, spacing: 4) {
-                        Label("Next Visit (\(daysUntilVisit))", systemImage: "calendar")
-                            .font(.caption)
-                            .foregroundStyle(.white.opacity(0.85))
-                        Text(nextVisitDate)
-                            .font(.headline)
-                            .foregroundStyle(.white)
-                    }
-                }
             }
         }
         .padding(24)
         .background(theme.cardBackground)
         .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
         .padding()
+
+        NextVisitCountdownView()
     }
 }
-
-
 
 
 struct EndpointCircle: View {

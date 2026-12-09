@@ -129,6 +129,10 @@ class Database: CTDApi {
         }
         return .Ok(data: thisOrThat!)
     }
+
+    func loadDailyResponseQuestion() async -> Response<QuestionSet> {
+        await loadDailyQuestion()
+    }
     
     func loadDatesFor(month: Date, account: UUID) async -> Response<[PlannedDate]> {
         return .Ok(data: dates.filter { record in
