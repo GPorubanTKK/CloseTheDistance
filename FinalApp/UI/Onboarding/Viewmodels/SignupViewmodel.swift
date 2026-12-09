@@ -20,12 +20,23 @@ class SignupViewmodel: ObservableObject {
         }
     }
     
-    @concurrent
-    func createAccount() async -> SignupError {
-        return .ServerError
+    @concurrent func createAccount() async -> SignupError {
+        let res = await Database.shared.createAccount(data: AccountCreator(email: email, name: "", password: pass, anniversary: anniversary, birthday: dob, location: LocationInfo(zone: .current, name: ""), code: partnerCode.isEmpty ? nil : partnerCode)).get()
+        if let acc = res {
+            return .Success
+        } else {
+            return .ServerError
+        }
     }
     
     @concurrent func checkAccountExists() async -> SignupError {
+        let res = await Database.shared.accountExists(email: email).get()
+        if let exists = res {
+            if exists {
+                return .AccountExists
+            }
+            return .Success
+        }
         return .ServerError
     }
 }

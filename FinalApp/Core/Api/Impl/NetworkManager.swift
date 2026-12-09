@@ -1,6 +1,12 @@
 import Foundation
 
 class NetworkManager: CTDApi {
+    private let serverAddr = URL(string: "")
+    
+    private init() {}
+    
+    public static let shared = NetworkManager()
+    
     func answerDailyQuestion(answerIndex: Int) async -> Response<Void> {
         return .Error(err: .ServerException)
     }
@@ -53,4 +59,34 @@ class NetworkManager: CTDApi {
         return .Error(err: .ServerException)
     }
     
+    private func jsonEncode<T: Codable>(body: T) -> String? {
+        do {
+            return String(data: try JSONEncoder().encode(body), encoding: .utf8)
+        } catch {
+            return nil
+        }
+    }
+    private func jsonDecode<T: Codable>(obj: String) -> T? {
+        do {
+            if let data = obj.data(using: .utf8) {
+                return try JSONDecoder().decode(T.self, from: data)
+            }
+            return nil
+        } catch {
+            return nil
+        }
+    }
+    
+//    @concurrent private func get<T>(endpoint: String) async -> Response<T> {
+//        let request = URLRequest(url: URL(string: endpoint, relativeTo: serverAddr)!)
+//        
+//    }
+//    
+//    @concurrent private func post<B, R>(endpoint: String, body: B) async -> Response<R> {
+//        
+//    }
+//    
+//    @concurrent private func delete<B>(endpoint: String, maybe: B) async -> Response<Void> {
+//        
+//    }
 }
