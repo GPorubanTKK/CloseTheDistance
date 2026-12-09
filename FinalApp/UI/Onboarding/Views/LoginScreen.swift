@@ -3,7 +3,6 @@ import SwiftUI
 struct LoginScreen: View {
     @Environment(AppTheme.self) private var theme: AppTheme
     @ObservedObject var vm: LoginViewmodel
-    @State var email = ""
     @State var pass = ""
     
     var body: some View {
@@ -21,7 +20,7 @@ struct LoginScreen: View {
                             .foregroundStyle(.gray)
                     }.padding(.bottom, 16)
                     //Email field
-                TextField("", text: $email, prompt: Text("Email address").foregroundStyle(.gray))
+                TextField("", text: $vm.username, prompt: Text("Email address").foregroundStyle(.gray))
                         .padding(14)
                         .background(theme.cardBackground)
                         .foregroundStyle(.white)
@@ -47,7 +46,6 @@ struct LoginScreen: View {
                     Button {
                         // Trigger login state change
                         withAnimation {
-                            vm.username = email
                             vm.password = pass
                         }
                     } label: {

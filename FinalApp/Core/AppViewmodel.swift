@@ -6,7 +6,6 @@ import SwiftUI
     var partner: Partner? = nil
     var notifications: [NotificationData] = []
     var hasUnreadNotifications = false
-    var generatedIdeas: [DateIdea] = []
     var thisOrThat: QuestionSet? = nil
     
     func getThisOrThat() {

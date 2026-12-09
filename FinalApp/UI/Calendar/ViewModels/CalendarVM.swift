@@ -8,9 +8,13 @@ class CalendarVM: ObservableObject {
         DateIdea(title: "Cook a meal", desc: "Cook lunch together", type: .Food)
     ]
     @Published var plannedDates: [PlannedDate] = []
+    @Published var dateIdeas: [DateIdea] = []
     
     init() {
         month = firstOfMonth()
+        Task {
+            dates = await db.retrieveDateIdeas().get() ?? []
+        }
     }
     
     func planDate(_ date: Date, _ idea: DateIdea, _ user: Account) {
