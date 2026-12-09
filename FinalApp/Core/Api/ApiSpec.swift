@@ -3,6 +3,7 @@ import Foundation
 protocol CTDApi {
     @concurrent func accountExists(email: String) async -> Response<Bool>
     @concurrent func validateAccountCode(code: String) async -> Response<UUID>
+    
     @concurrent func authenticateAccount(email: String, password: String) async -> Response<Account>
     @concurrent func createAccount(data: AccountCreator) async -> Response<Account>
     @concurrent func getPartner(self: UUID, partner: UUID) async -> Response<Partner>

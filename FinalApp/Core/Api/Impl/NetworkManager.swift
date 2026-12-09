@@ -7,10 +7,6 @@ class NetworkManager: CTDApi {
     
     public static let shared = NetworkManager()
     
-    func joinPartner(self: UUID, partner: UUID) async -> Response<Partner> {
-        return .Error(err: .ServerException)
-    }
-    
     func accountExists(email: String) async -> Response<Bool> {
         return await post(endpoint: "validate/account", body: ["email": email])
     }
@@ -37,6 +33,10 @@ class NetworkManager: CTDApi {
             "partner": partner
         ]
         return await post(endpoint: "account/partner", body: body)
+    }
+    
+    func joinPartner(self: UUID, partner: UUID) async -> Response<Partner> {
+        return await post(endpoint: "account/partner/join", body: ["id": self, "partner": partner])
     }
     
     func loadDailyQuestion() async -> Response<QuestionSet> {
