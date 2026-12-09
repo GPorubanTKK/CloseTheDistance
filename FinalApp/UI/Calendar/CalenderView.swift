@@ -14,6 +14,12 @@ struct CalenderView: View {
     }
     
     var body: some View {
+        let monthBinding = Binding {
+            vm.month
+        } set: { val in
+            vm.month = firstOfMonth(date: val)
+        }
+        
         ZStack {
             theme.backgroundGradient.ignoresSafeArea()
             GeometryReader { gp in
@@ -21,26 +27,16 @@ struct CalenderView: View {
                     Text("My Calendar")
                     ZStack(alignment: .top) {
                         RoundedRectangle(cornerRadius: 20)
-                            .frame(height: gp.size.height / 2.5)
+                            .frame(height: gp.size.height / 2.3)
                             .padding()
                             .foregroundStyle(theme.cardBackground)
                             .shadow(radius: 2)
                         VStack {
                             HStack {
-                                Button {
-                                    vm.prevMonth()
-                                    selectedDate = vm.month
-                                } label: {
-                                    Text("<")
-                                }
-                                Text(vm.month, format: .dateTime.month().year())
-                                Button {
-                                    vm.nextMonth()
-                                    selectedDate = vm.month
-                                } label: {
-                                    Text(">")
-                                }
-                            }.fixedSize().font(.system(size: 30))
+                                DatePicker(selection: monthBinding, displayedComponents: [.date], label: {
+                                    Text("")
+                                }).labelsHidden().colorMultiply(.white).colorInvert()
+                            }.fixedSize().font(.system(size: 40)).padding([.top], 10)
                             HStack {
                                 ForEach(dows, id: \.self) { dow in
                                     Text(dow).bold().frame(width: gp.size.width / 9)

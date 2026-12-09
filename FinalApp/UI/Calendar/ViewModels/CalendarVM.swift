@@ -10,6 +10,7 @@ class CalendarVM: ObservableObject {
     @Published var plannedDates: [PlannedDate] = []
     @Published var dateIdeas: [DateIdea] = []
     
+    
     init() {
         month = firstOfMonth()
         Task {
