@@ -6,18 +6,43 @@ struct WidgetsView: View {
     init() {
         InitNavTitle()
     }
-    
+
     var body: some View {
         ZStack {
             theme.backgroundGradient.ignoresSafeArea()
+
+            //changed this to be a horozontal scroll instead of vertical
+            //   similar to what we did in class
+            //   I will make it more intuitive so the user
+            //   knows when to scroll - AZ
             GeometryReader { gp in
-                ScrollView(showsIndicators: false) {
-                    LazyVStack {
-                        Text("Activity Center").bold()
-                        ThisOrThat().padding().frame(height: gp.size.height / 2)
-                        DailyDoodle().padding().frame(height: gp.size.height / 2)
+                VStack(alignment: .leading, spacing: 16) {
+                    Text("Activity Center")
+                        .font(.title2.bold())
+                        .padding(.horizontal)
+
+                    ScrollView(.horizontal, showsIndicators: false) {
+                        LazyHStack(spacing: 16) {
+                            ThisOrThat()
+                                .containerRelativeFrame(.horizontal)
+                                .frame(height: gp.size.height * 0.65)
+
+                            DailyQuestion()
+                                .containerRelativeFrame(.horizontal)
+                                .frame(height: gp.size.height * 0.65)
+
+                            DailyDoodle()
+                                .containerRelativeFrame(.horizontal)
+                                .frame(height: gp.size.height * 0.65)
+                        }
+                        .scrollTargetLayout()
                     }
+                    .scrollTargetBehavior(.viewAligned)
+                    .contentMargins(.horizontal, 20, for: .scrollContent)
+
+                    Spacer()
                 }
+                .padding(.top)
             }
         }
         .navigationTitle("Activities")
@@ -27,5 +52,8 @@ struct WidgetsView: View {
 
 #Preview {
     @Previewable @State var vm = CtdViewmodel()
-    WidgetsView().environment(vm).environment(AppTheme())
+    WidgetsView()
+        .environment(vm)
+        .environment(AppTheme())
 }
+

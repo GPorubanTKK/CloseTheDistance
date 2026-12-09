@@ -5,6 +5,7 @@ import SwiftUI
     var account: Account? = nil
     var partner: Partner? = nil
     var notifications: [NotificationData] = []
+    var hasUnreadNotifications = false
     var generatedIdeas: [DateIdea] = []
     var thisOrThat: QuestionSet? = nil
     
@@ -24,6 +25,9 @@ import SwiftUI
             Task {
                 if let newNotifications = await db.syncNotifications(user: acc.id).get() {
                     notifications.append(contentsOf: newNotifications)
+                    if !newNotifications.isEmpty {
+                        hasUnreadNotifications = true
+                    }
                     newNotifications.forEach {notif in notify(notif.title, notif.msg) }
                 }
             }
@@ -56,10 +60,16 @@ import SwiftUI
     
     func notify(_ title: String, _ message: String = "") {
         notify(not: NotificationData(title: title, msg: message))
+        hasUnreadNotifications = true
+    }
+
+    func markNotificationsRead() {
+        hasUnreadNotifications = false
     }
     
     func clearNotifications() {
         notifications = []
+        hasUnreadNotifications = false
     }
 }
 
