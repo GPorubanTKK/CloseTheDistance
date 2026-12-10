@@ -46,7 +46,9 @@ struct AccountView: View {
                     
                     // Account sections
                     Section("Account") {
-                        NavigationLink(destination: Text("Edit Profile Screen")) {
+                        NavigationLink {
+                            EditProfileView()
+                        } label: {
                             Label {
                                 Text("Edit Profile")
                                     .foregroundStyle(.white)
@@ -56,7 +58,9 @@ struct AccountView: View {
                             }
                         }
 
-                        NavigationLink(destination: Text("Security & Password Screen")) {
+                        NavigationLink {
+                            PasswordSecurityView()
+                        } label: {
                             Label {
                                 Text("Password & Security")
                                     .foregroundStyle(.white)
@@ -66,25 +70,6 @@ struct AccountView: View {
                             }
                         }
 
-                        NavigationLink(destination: Text("Billing Details Screen")) {
-                            Label {
-                                Text("Subscription")
-                                    .foregroundStyle(.white)
-                            } icon: {
-                                Image(systemName: "creditcard")
-                                    .foregroundStyle(theme.accentColor)
-                            }
-                        }
-
-                        NavigationLink(destination: Text("Location Settings Screen")) {
-                            Label {
-                                Text("Location")
-                                    .foregroundStyle(.white)
-                            } icon: {
-                                Image(systemName: "map")
-                                    .foregroundStyle(theme.accentColor)
-                            }
-                        }
                     }.listRowBackground(theme.cardBackground)
                     
                     // Preferences Section
