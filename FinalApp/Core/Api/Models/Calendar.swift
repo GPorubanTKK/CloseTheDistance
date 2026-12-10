@@ -6,9 +6,9 @@ enum PlanType: String {
 }
 
 enum IdeaType: String, JSON {
-    case Food = "pizza.slice"
-    case Game = "gamecontroller"
-    case Activity = "star.fill"
+    case Food
+    case Game
+    case Activity
 }
 
 struct PlannedDate: JSON {

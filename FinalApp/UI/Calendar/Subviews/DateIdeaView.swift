@@ -14,6 +14,14 @@ struct DateIdeaView: View {
             case .Activity:
                 .yellow
             }
+        let value = switch idea.type {
+        case .Food:
+            "pizza"
+        case .Game:
+            "gamecontroller"
+        case .Activity:
+            "star"
+        }
 
         HStack {
             ZStack {
