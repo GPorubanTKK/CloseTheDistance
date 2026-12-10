@@ -8,6 +8,8 @@ import SwiftUI
     var hasUnreadNotifications = false
     var thisOrThat: QuestionSet? = nil
     
+    let center = UNUserNotificationCenter.current()
+    
     func getThisOrThat() {
         Task {
             let res = await db.loadDailyQuestion()
@@ -19,6 +21,10 @@ import SwiftUI
         }
     }
     
+    init() {
+        authNotifications()
+    }
+    
     func syncNotifications() {
         if let acc = account {
             Task {
@@ -27,7 +33,21 @@ import SwiftUI
                     if !newNotifications.isEmpty {
                         hasUnreadNotifications = true
                     }
-                    newNotifications.forEach {notif in notify(notif.title, notif.msg) }
+                    newNotifications.forEach { notif in notify(notif.title, notif.msg) }
+                }
+            }
+        }
+    }
+    
+    private func authNotifications() {
+        center.getNotificationSettings { settings in
+            if settings.authorizationStatus != .authorized {
+                self.center.requestAuthorization(options: [.alert, .badge, .sound]) { success, err in
+                    if success {
+                        self.syncNotifications()
+                    } else if let err {
+                        print(err.localizedDescription)
+                    }
                 }
             }
         }
@@ -44,7 +64,7 @@ import SwiftUI
                     }
                 }
             }
-
+            
         }
     }
     
@@ -55,13 +75,20 @@ import SwiftUI
     
     private func notify(not: NotificationData) {
         notifications.append(not)
+        var content = UNMutableNotificationContent()
+        content.title = not.title
+        content.subtitle = not.msg
+        content.sound = .default
+        center.add(UNNotificationRequest(
+            identifier: UUID().uuidString, content: content, trigger: nil
+        ))
     }
     
     func notify(_ title: String, _ message: String = "") {
         notify(not: NotificationData(title: title, msg: message))
         hasUnreadNotifications = true
     }
-
+    
     func markNotificationsRead() {
         hasUnreadNotifications = false
     }
