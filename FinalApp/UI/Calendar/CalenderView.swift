@@ -90,7 +90,7 @@ struct CalenderView: View {
                     if(i == nil) {
                         ScrollView {
                             LazyVStack(alignment: .leading) {
-                                ForEach(vm.dateIdeas, id: \.self) { idk in
+                                ForEach(vm.dates, id: \.self) { idk in
                                     HStack {
                                         DateIdeaView(idea: idk)
                                         Spacer()

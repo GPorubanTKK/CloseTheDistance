@@ -4,17 +4,17 @@ import Foundation
 class CalendarVM: ObservableObject {
     let db = Database.shared
     @Published var month: Date = .now
-    @Published var dates: [DateIdea] = [
-        DateIdea(title: "Cook a meal", desc: "Cook lunch together", type: .Food)
-    ]
+    @Published var dates: [DateIdea] = []
     @Published var plannedDates: [PlannedDate] = []
-    @Published var dateIdeas: [DateIdea] = []
     
     
     init() {
         month = firstOfMonth()
         Task {
-            dates = await db.retrieveDateIdeas().get() ?? []
+            let res = await db.retrieveDateIdeas()
+            if case .Ok(let data) = res {
+                dates = data
+            }
         }
     }
     

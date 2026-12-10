@@ -7,6 +7,7 @@ import SwiftUI
     var notifications: [NotificationData] = []
     var hasUnreadNotifications = false
     var thisOrThat: QuestionSet? = nil
+    var signedout: Bool = false
     
     let center = UNUserNotificationCenter.current()
     
@@ -56,12 +57,19 @@ import SwiftUI
     func login(_ username: String, _ password: String) {
         Task {
             if let res = await db.authenticateAccount(email: username, password: password).get() {
-                account = res
-                syncNotifications()
-                if let p = account!.partnerInfo.partner {
-                    if let partnerRes = await db.getPartner(self: account!.id, partner: p).get() {
-                        partner = partnerRes
+                do {
+                    account = res
+                    try KeychainManager.shared.save(username.data(using: .utf8)!, name: "username")
+                    try KeychainManager.shared.save(password.data(using: .utf8)!, name: "password")
+                    syncNotifications()
+                    signedout = false
+                    if let p = account!.partnerInfo.partner {
+                        if let partnerRes = await db.getPartner(self: account!.id, partner: p).get() {
+                            partner = partnerRes
+                        }
                     }
+                } catch {
+                    
                 }
             } else {
                 print("fetch fail")
@@ -73,6 +81,7 @@ import SwiftUI
     func logout() {
         clearNotifications()
         account = nil
+        signedout = true
     }
     
     private func notify(not: NotificationData) {
