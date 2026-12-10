@@ -16,6 +16,7 @@ struct DailyQuestion : View {
 
                 TextField("Your answer", text: $vm.response, axis: .vertical)
                     .textFieldStyle(.roundedBorder)
+                    .foregroundStyle(theme.cardBackground)
                     .lineLimit(2...4)
                     .disabled(vm.submitted)
 

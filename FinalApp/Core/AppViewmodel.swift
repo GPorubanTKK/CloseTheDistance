@@ -63,6 +63,8 @@ import SwiftUI
                         partner = partnerRes
                     }
                 }
+            } else {
+                print("fetch fail")
             }
             
         }

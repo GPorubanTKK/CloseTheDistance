@@ -1,7 +1,7 @@
 import Foundation
 
 class NetworkManager: CTDApi {
-    private let serverAddr = URL(string: "")
+    private let serverAddr = URL(string: "http://10.31.101.140:8080/api")
     
     private init() {}
     
