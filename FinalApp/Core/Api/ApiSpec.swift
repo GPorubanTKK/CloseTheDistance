@@ -6,6 +6,8 @@ protocol CTDApi {
     
     @concurrent func authenticateAccount(email: String, password: String) async -> Response<Account>
     @concurrent func createAccount(data: AccountCreator) async -> Response<Account>
+    @concurrent func updateAccount(id: UUID, name: String, email: String) async -> Response<Account>
+    @concurrent func changePassword(id: UUID, currentPassword: String, newPassword: String) async -> Response<Void>
     @concurrent func getPartner(self: UUID, partner: UUID) async -> Response<Partner>
     @concurrent func joinPartner(self: UUID, partner: UUID) async -> Response<Partner>
     

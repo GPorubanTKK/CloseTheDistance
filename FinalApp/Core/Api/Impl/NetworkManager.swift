@@ -26,6 +26,18 @@ class NetworkManager: CTDApi {
     func createAccount(data: AccountCreator) async -> Response<Account> {
         return await post(endpoint: "account/create", body: data)
     }
+
+    func updateAccount(id: UUID, name: String, email: String) async -> Response<Account> {
+        return await post(endpoint: "account/profile", body: ProfileUpdate(id: id, name: name, email: email))
+    }
+
+    func changePassword(id: UUID, currentPassword: String, newPassword: String) async -> Response<Void> {
+        let response: Response<String> = await post(
+            endpoint: "account/password",
+            body: PasswordUpdate(id: id, currentPassword: currentPassword, newPassword: newPassword)
+        )
+        return response.success()
+    }
     
     func getPartner(self: UUID, partner: UUID) async -> Response<Partner> {
         let body = [
@@ -64,6 +76,18 @@ class NetworkManager: CTDApi {
         let idea: DateIdea
         let date: Date
         let account: UUID
+    }
+
+    nonisolated private struct ProfileUpdate: JSON {
+        let id: UUID
+        let name: String
+        let email: String
+    }
+
+    nonisolated private struct PasswordUpdate: JSON {
+        let id: UUID
+        let currentPassword: String
+        let newPassword: String
     }
     
     func unplanDate(date: UUID) async -> Response<Void> {

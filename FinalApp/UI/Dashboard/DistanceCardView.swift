@@ -101,7 +101,7 @@ struct DistanceCardView: View {
                         .font(.system(size: 24, weight: .semibold))
                         .foregroundStyle(theme.accentColor)
                         .frame(width: heartDiameter, height: heartDiameter)
-                        .scaleEffect((distanceProgress == 0 ? 1.35 : 1) + (isPulsing ? 0.06 : 0))
+                        .scaleEffect((distanceProgress == 0 ? 1.35 : 1) * (isPulsing ? 1.1 : 0.94))
                         .position(x: centerX, y: centerY)
                 }
             }

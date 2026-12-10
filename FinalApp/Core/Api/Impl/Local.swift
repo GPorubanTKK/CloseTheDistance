@@ -107,6 +107,45 @@ class Database: CTDApi {
         }
         return .Error(err: .ServerException)
     }
+
+    func updateAccount(id: UUID, name: String, email: String) async -> Response<Account> {
+        guard let accountIndex = accounts.firstIndex(where: { $0.acc.id == id }) else {
+            return .Error(err: .BadRequest)
+        }
+
+        let updatedName = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        let updatedEmail = email.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+        guard !updatedName.isEmpty, !updatedEmail.isEmpty else {
+            return .Error(err: .BadRequest)
+        }
+
+        let emailAlreadyUsed = accounts.indices.contains { index in
+            index != accountIndex && accounts[index].acc.email.trimmingCharacters(in: .whitespacesAndNewlines).lowercased() == updatedEmail
+        }
+        guard !emailAlreadyUsed else { return .Error(err: .BadRequest) }
+
+        let existing = accounts[accountIndex]
+        let updatedAccount = Account(
+            id: existing.acc.id,
+            name: updatedName,
+            email: updatedEmail,
+            partnerInfo: existing.acc.partnerInfo,
+            plan: existing.acc.plan,
+            location: existing.acc.location
+        )
+        accounts[accountIndex] = (existing.password, updatedAccount)
+        return .Ok(data: updatedAccount)
+    }
+
+    func changePassword(id: UUID, currentPassword: String, newPassword: String) async -> Response<Void> {
+        guard let accountIndex = accounts.firstIndex(where: { $0.acc.id == id }),
+              accounts[accountIndex].password == currentPassword,
+              !newPassword.isEmpty else {
+            return .Error(err: .BadRequest)
+        }
+        accounts[accountIndex] = (newPassword, accounts[accountIndex].acc)
+        return .Ok(data: ())
+    }
     
     private func randomChar() -> Character {
         (65 ... 90).randomElement().map(UnicodeScalar.init)!.map(Character.init)!

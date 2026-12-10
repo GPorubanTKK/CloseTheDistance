@@ -25,10 +25,10 @@ class SignupViewmodel: ObservableObject {
         if enteredName.isEmpty {
             return .MissingName
         }
-        if !isValidEmail(enteredEmail) {
+        if !Self.isValidEmail(enteredEmail) {
             return .InvalidEmail
         }
-        if password.isEmpty || password != confirmation {
+        if !Self.isValidPassword(password, confirmation: confirmation) {
             return .InvalidPassword
         } else {
             return await checkAccountExists()
@@ -73,7 +73,7 @@ class SignupViewmodel: ObservableObject {
     
     @concurrent func checkAccountExists() async -> SignupError {
         let normalizedEmail = await email.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
-        guard isValidEmail(normalizedEmail) else { return .InvalidEmail }
+        guard Self.isValidEmail(normalizedEmail) else { return .InvalidEmail }
         let res = await Database.shared.accountExists(email: normalizedEmail).get()
         if let exists = res {
             if exists {
@@ -84,12 +84,16 @@ class SignupViewmodel: ObservableObject {
         return .ServerError
     }
 
-    private func isValidEmail(_ email: String) -> Bool {
+    static func isValidEmail(_ email: String) -> Bool {
         guard !email.contains(where: { $0.isWhitespace }) else { return false }
         let parts = email.split(separator: "@", omittingEmptySubsequences: false)
         guard parts.count == 2, !parts[0].isEmpty else { return false }
         let domainParts = parts[1].split(separator: ".", omittingEmptySubsequences: false)
         return domainParts.count >= 2 && domainParts.allSatisfy { !$0.isEmpty }
+    }
+
+    static func isValidPassword(_ password: String, confirmation: String) -> Bool {
+        !password.isEmpty && password == confirmation
     }
 }
 
