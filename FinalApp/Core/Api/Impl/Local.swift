@@ -47,7 +47,13 @@ class Database: CTDApi {
         ]
         notifications = []
         dates = []
-        dateIdeas = []
+        dateIdeas = [
+            DateIdea(title: "Watch a movie", desc: "hop on watch2gether", type: .Activity),
+            DateIdea(title: "Board game tournament", desc: "best 2 outta 3", type: .Game),
+            DateIdea(title: "Cooking comp", desc: "Race eachother to prepare a dish", type: .Food),
+            DateIdea(title: "Food review", desc: "Pretend to be a food critic", type: .Food),
+            DateIdea(title: "Sightseeing", desc: "Go out and show off a special feature of your town", type: .Activity)
+        ]
     }
     
     func accountExists(email: String) async -> Response<Bool> {

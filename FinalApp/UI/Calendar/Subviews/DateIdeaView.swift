@@ -16,7 +16,7 @@ struct DateIdeaView: View {
             }
         let value = switch idea.type {
         case .Food:
-            "pizza"
+            "pizza.slice"
         case .Game:
             "gamecontroller"
         case .Activity:
@@ -27,7 +27,7 @@ struct DateIdeaView: View {
             ZStack {
                 RoundedRectangle(cornerRadius: 10)
                     .foregroundStyle(color.opacity(0.4))
-                Image(systemName: idea.type.rawValue).foregroundStyle(color.opacity(0.9))
+                Image(systemName: value).foregroundStyle(color.opacity(0.9))
                     .padding()
                     .padding([.leading, .trailing], 10)
                     .font(.title)
